@@ -65,7 +65,7 @@
     "cover-cleanup": "rm -rf coverage"
   },
   "engines": {
-    "node": ">=16"
+    "node": ">=22"
   },
   "readmeFilename": "README.md",
   "license": "MIT",
