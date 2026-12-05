@@ -11,7 +11,7 @@ import {
   Readable as ReadableStream,
   pipeline
 } from 'stream';
-import { crc32 as calculateCrc32 } from '@node-rs/crc32';
+import { buf as calculateCrc32Buffer, str as calculateCrc32String } from 'crc-32';
 import {
   isObject,
   isBoolean,
@@ -347,7 +347,7 @@ class ValidateCrc32Stream extends TransformStream {
   }
 
   _transform(chunk: string | Buffer, encoding: BufferEncoding, cb: TransformCallback) {
-    this.crc32 = calculateCrc32(chunk, this.crc32);
+    this.crc32 = (chunk instanceof Uint8Array ? calculateCrc32Buffer(chunk, this.crc32) : calculateCrc32String(chunk, this.crc32)) >>> 0;
     cb(null, chunk);
   }
 

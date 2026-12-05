@@ -4,7 +4,7 @@
  * ------------------ */
 
 // Modules
-import { crc32 as calculateCrc32 } from '@node-rs/crc32';
+import { buf as calculateCrc32Buffer } from 'crc-32';
 import assert from 'simple-invariant';
 import { isPositiveIntegerOrZero } from 'is-it-type';
 import type { Readable as ReadableStream } from 'stream';
@@ -413,7 +413,7 @@ export default class Zip {
         // this UTF-8 Path Extra Field SHOULD be ignored and the File Name field
         // in the header SHOULD be used instead."
         const oldNameCrc32 = extraField.data.readUInt32LE(1);
-        if (calculateCrc32(extraBuffer.subarray(0, filenameLength)) !== oldNameCrc32) continue;
+        if ((calculateCrc32Buffer(extraBuffer.subarray(0, filenameLength)) >>> 0) !== oldNameCrc32) continue;
         filename = decodeBuffer(extraField.data, 5, extraField.data.length, true);
         break;
       }

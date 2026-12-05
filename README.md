@@ -9,7 +9,7 @@
 This library is a rewrite of `yauzl`, which retains all its features and careful adherence to the ZIP spec, but with the following improvements:
 
 * Promise-based API
-* Validation of CRC32 checksums to ensure data integrity (using fast Rust CRC32 calculation)
+* Validation of CRC32 checksums to ensure data integrity
 * Extract files from ZIP in parallel
 * Additional options
 * Bug fixes
@@ -17,8 +17,6 @@ This library is a rewrite of `yauzl`, which retains all its features and careful
 API is mostly the same as `yauzl`, but some options and properties are renamed to be more consistent and less verbose. Notably, `entry.filename` property has a lower case `n` (`yauzl`'s property is called `fileName`).
 
 It passes all of `yauzl`'s test suite.
-
-Versions v1 - v3 were a wrapper around `yauzl`. v4 is a re-write from scratch.
 
 ## Usage
 
@@ -370,7 +368,7 @@ The file readers provided by `yauzl` for `open()` etc are subclasses of `Reader`
 
 This module follows [semver](https://semver.org/). Breaking changes will only be made in major version updates.
 
-All active NodeJS release lines are supported (v16+ at time of writing). After a release line of NodeJS reaches end of life according to [Node's LTS schedule](https://nodejs.org/en/about/releases/), support for that version of Node may be dropped at any time, and this will not be considered a breaking change. Dropping support for a Node version will be made in a minor version update (e.g. 1.2.0 to 1.3.0). If you are using a Node version which is approaching end of life, pin your dependency of this module to patch updates only using tilde (`~`) e.g. `~1.2.3` to avoid breakages.
+All active NodeJS release lines are supported (v22+ at time of writing). After a release line of NodeJS reaches end of life according to [Node's LTS schedule](https://nodejs.org/en/about/releases/), support for that version of Node may be dropped at any time, and this will not be considered a breaking change. Dropping support for a Node version will be made in a minor version update (e.g. 1.2.0 to 1.3.0). If you are using a Node version which is approaching end of life, pin your dependency of this module to patch updates only using tilde (`~`) e.g. `~1.2.3` to avoid breakages.
 
 ## Tests
 
