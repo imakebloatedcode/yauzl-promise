@@ -10,11 +10,12 @@ import { importX as importPlugin } from 'eslint-plugin-import-x';
 import jestPlugin from 'eslint-plugin-jest';
 import nodePlugin from 'eslint-plugin-n';
 import stylisticPlugin from '@stylistic/eslint-plugin';
-import { defineConfig } from 'eslint/config';
+import { defineConfig, globalIgnores } from 'eslint/config';
 
 // Exports
 
 const config = defineConfig([
+  globalIgnores(['dist/**/*']),
   js.configs.recommended,
   importPlugin.flatConfigs.recommended,
   stylisticPlugin.configs.customize({
