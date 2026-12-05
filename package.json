@@ -35,6 +35,7 @@
     "@stylistic/eslint-plugin": "^6.0.1",
     "@types/node": "^26.6.11",
     "bl": "^7.0.19",
+    "cross-env": "^10.1.0",
     "eslint": "^10.16.0",
     "eslint-import-resolver-typescript": "^4.4.6",
     "eslint-plugin-import-x": "^4.19.0",
@@ -58,9 +59,9 @@
     "lint": "eslint .",
     "lint-fix": "eslint . --fix",
     "pretest-main": "npm run build",
-    "test-main": "NODE_OPTIONS=\"$NODE_OPTIONS --experimental-vm-modules\" jest",
+    "test-main": "cross-env NODE_OPTIONS=\"--experimental-vm-modules\" jest",
     "cover": "npm-run-all2 -c cover-main cover-cleanup",
-    "cover-main": "jest --coverage",
+    "cover-main": "cross-env NODE_OPTIONS=\"--experimental-vm-modules\" jest --coverage",
     "cover-cleanup": "rm -rf coverage"
   },
   "engines": {
