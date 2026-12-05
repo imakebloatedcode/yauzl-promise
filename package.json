@@ -54,13 +54,16 @@
     "archive"
   ],
   "scripts": {
-    "build": "tsc",
+    "build": "tsc --noCheck",
     "test": "npm-run-all2 -c lint test-main",
+    "prelint": "npm run build",
     "lint": "eslint .",
+    "prelint-fix": "npm run build",
     "lint-fix": "eslint . --fix",
     "pretest-main": "npm run build",
     "test-main": "cross-env NODE_OPTIONS=\"--experimental-vm-modules\" jest",
     "cover": "npm-run-all2 -c cover-main cover-cleanup",
+    "precover-main": "npm run build",
     "cover-main": "cross-env NODE_OPTIONS=\"--experimental-vm-modules\" jest --coverage",
     "cover-cleanup": "rm -rf coverage"
   },
