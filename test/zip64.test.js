@@ -1,5 +1,5 @@
 /* --------------------
- * yauzl-promise module
+ * modern-yauzl module
  * Tests
  * ------------------ */
 
@@ -12,7 +12,7 @@ import { join as pathJoin } from 'path';
 import { Readable as ReadableStream, Writable as WritableStream } from 'stream';
 import BufferList from 'bl';
 import assert from 'simple-invariant';
-import { fromReader, Reader } from 'yauzl-promise';
+import { fromReader, Reader } from 'modern-yauzl';
 
 // Imports
 import { streamToString, testsDirectory } from './support/utils.js';

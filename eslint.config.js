@@ -1,5 +1,5 @@
 /* --------------------
- * yauzl-promise module
+ * modern-yauzl module
  * ESLint config
  * ------------------ */
 
@@ -73,7 +73,7 @@ const config = defineConfig([
     rules: {
       'import-x/no-unresolved': [
         'error',
-        { ignore: ['^yauzl-promise$'], commonjs: true }
+        { ignore: ['^modern-yauzl$'], commonjs: true }
       ]
     }
   },

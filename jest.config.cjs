@@ -1,5 +1,5 @@
 /* --------------------
- * yauzl-promise module
+ * modern-yauzl module
  * Jest config
  * ------------------ */
 

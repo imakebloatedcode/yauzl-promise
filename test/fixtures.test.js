@@ -1,5 +1,5 @@
 /* --------------------
- * yauzl-promise module
+ * modern-yauzl module
  * Tests
  * ------------------ */
 
@@ -12,7 +12,7 @@ import './support/index.js';
 // Modules
 import { join as pathJoin } from 'path';
 import { readdirSync, readFileSync } from 'fs';
-import { open } from 'yauzl-promise';
+import { open } from 'modern-yauzl';
 
 // Imports
 import { streamToBuffer, getFiles, testsDirectory } from './support/utils.js';

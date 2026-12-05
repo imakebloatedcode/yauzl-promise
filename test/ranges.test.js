@@ -1,5 +1,5 @@
 /* --------------------
- * yauzl-promise module
+ * modern-yauzl module
  * Tests
  * ------------------ */
 
@@ -8,7 +8,7 @@ import './support/index.js';
 
 // Modules
 import { PassThrough as PassThroughStream } from 'stream';
-import { fromReader, Reader } from 'yauzl-promise';
+import { fromReader, Reader } from 'modern-yauzl';
 
 // Imports
 import { streamToBuffer } from './support/utils.js';

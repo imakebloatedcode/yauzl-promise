@@ -1,5 +1,5 @@
 /* --------------------
- * yauzl-promise
+ * modern-yauzl
  * Tests utils
  * ------------------ */
 

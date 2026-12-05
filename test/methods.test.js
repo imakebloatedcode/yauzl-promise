@@ -1,5 +1,5 @@
 /* --------------------
- * yauzl-promise module
+ * modern-yauzl module
  * Tests
  * ------------------ */
 
@@ -19,7 +19,7 @@ import {
   fromReader,
   Zip,
   Entry
-} from 'yauzl-promise';
+} from 'modern-yauzl';
 
 // Imports
 import { streamToString, testsDirectory } from './support/utils.js';

@@ -25,7 +25,7 @@ Versions v1 - v3 were a wrapper around `yauzl`. v4 is a re-write from scratch.
 ### Installation
 
 ```sh
-npm install yauzl-promise
+npm install modern-yauzl
 ```
 
 ### Simple usage
@@ -33,7 +33,7 @@ npm install yauzl-promise
 Unzip all files from a ZIP file to a directory:
 
 ```js
-const yauzl = require('yauzl-promise'),
+const yauzl = require('modern-yauzl'),
   fs = require('fs'),
   {pipeline} = require('stream/promises');
 
@@ -70,7 +70,7 @@ It maintains a single file descriptor for the file throughout - `fs.open()` is o
 Details of options [below](#open-methods-options).
 
 ```js
-const yauzl = require('yauzl-promise');
+const yauzl = require('modern-yauzl');
 const zip = await yauzl.open('/path/to/file.zip');
 ```
 
@@ -378,11 +378,11 @@ Use `npm test` to run the tests. Use `npm run cover` to check coverage.
 
 ## Changelog
 
-See [changelog.md](https://github.com/overlookmotel/yauzl-promise/blob/master/changelog.md)
+See [changelog.md](https://github.com/imakebloatedcode/yauzl-promise/blob/master/changelog.md)
 
 ## Issues
 
-If you discover a bug, please raise an issue on Github. https://github.com/overlookmotel/yauzl-promise/issues
+If you discover a bug, please raise an issue on Github. https://github.com/imakebloatedcode/yauzl-promise/issues
 
 ## Contribution
 
