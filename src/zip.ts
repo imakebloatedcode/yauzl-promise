@@ -1,7 +1,7 @@
 /* --------------------
  * yauzl-promise module
  * `Zip` class
- * ------------------*/
+ * ------------------ */
 
 // Modules
 import { crc32 as calculateCrc32 } from '@node-rs/crc32';
@@ -57,19 +57,19 @@ export default class Zip {
   strictFilenames = false;
 
   /**
-	 * Class representing ZIP file.
-	 * Class is exported in public interface, for purpose of `instanceof` checks, but constructor cannot
-	 * be called by user. This is enforced by use of private symbol `INTERNAL_SYMBOL`.
-	 * @class
-	 * @param testSymbol - Must be `INTERNAL_SYMBOL`
-	 * @param reader - `Reader` to use to access the ZIP
-	 * @param size - Size of ZIP file in bytes
-	 * @param options - Options
-	 */
-  constructor(testSymbol: typeof INTERNAL_SYMBOL, reader: Reader, size: number, options: { decodeStrings?: boolean; validateEntrySizes?: boolean; validateFilenames?: boolean; strictFilenames?: boolean; }) {
+   * Class representing ZIP file.
+   * Class is exported in public interface, for purpose of `instanceof` checks, but constructor cannot
+   * be called by user. This is enforced by use of private symbol `INTERNAL_SYMBOL`.
+   * @class
+   * @param testSymbol - Must be `INTERNAL_SYMBOL`
+   * @param reader - `Reader` to use to access the ZIP
+   * @param size - Size of ZIP file in bytes
+   * @param options - Options
+   */
+  constructor(testSymbol: typeof INTERNAL_SYMBOL, reader: Reader, size: number, options: { decodeStrings?: boolean; validateEntrySizes?: boolean; validateFilenames?: boolean; strictFilenames?: boolean }) {
     assert(
       testSymbol === INTERNAL_SYMBOL,
-      'Zip class cannot be instantiated directly. Use one of the static methods.',
+      'Zip class cannot be instantiated directly. Use one of the static methods.'
     );
 
     this.reader = reader;
@@ -87,27 +87,27 @@ export default class Zip {
   }
 
   /**
-	 * Close ZIP file. Underlying reader will be closed.
-	 * @async
-	 * @returns
-	 */
+   * Close ZIP file. Underlying reader will be closed.
+   * @async
+   * @returns
+   */
   close() {
     return this.reader.close();
   }
 
   /**
-	 * Getter for whether `Zip` is open for reading.
-	 * @returns - `true` if open
-	 */
+   * Getter for whether `Zip` is open for reading.
+   * @returns - `true` if open
+   */
   get isOpen() {
     return this.reader.isOpen;
   }
 
   /**
-	 * Locate Central Directory.
-	 * @async
-	 * @returns
-	 */
+   * Locate Central Directory.
+   * @async
+   * @returns
+   */
   async _init() {
     // Parse End of Central Directory Record + ZIP64 extension
     // to get location of the Central Directory
@@ -118,10 +118,10 @@ export default class Zip {
   }
 
   /**
-	 * Locate End of Central Directory Record.
-	 * @async
-	 * @returns - Buffer containing EOCDR
-	 */
+   * Locate End of Central Directory Record.
+   * @async
+   * @returns - Buffer containing EOCDR
+   */
   async _locateEocdr() {
     // Last field of the End of Central Directory Record is a variable-length comment.
     // The comment size is encoded in a 2-byte field in the EOCDR, which we can't find without trudging
@@ -151,11 +151,11 @@ export default class Zip {
   }
 
   /**
-	 * Parse End of Central Directory Record.
-	 * Get Central Directory location, size and entry count.
-	 * @param eocdrBuffer - Buffer containing EOCDR
-	 * @returns
-	 */
+   * Parse End of Central Directory Record.
+   * Get Central Directory location, size and entry count.
+   * @param eocdrBuffer - Buffer containing EOCDR
+   * @returns
+   */
   _parseEocdr(eocdrBuffer: Buffer): undefined {
     // Bytes 0-3: End of Central Directory Record signature = 0x06054b50
     // Bytes 4-5: Number of this disk
@@ -178,15 +178,15 @@ export default class Zip {
     // because ZIP files with a Central Directory > 4 GiB are vanishingly rare
     // (would require millions of files, or thousands of files with very long filenames/comments).
     this.isZip64 = this.entryCount === 0xFFFF || this.centralDirectoryOffset === 0xFFFFFFFF
-			|| this.centralDirectorySize === 0xFFFFFFFF;
+      || this.centralDirectorySize === 0xFFFFFFFF;
   }
 
   /**
-	 * Parse ZIP64 End of Central Directory Locator + Record.
-	 * Get Central Directory location, size and entry count, where ZIP64 extension used.
-	 * @async
-	 * @returns
-	 */
+   * Parse ZIP64 End of Central Directory Locator + Record.
+   * Get Central Directory location, size and entry count, where ZIP64 extension used.
+   * @async
+   * @returns
+   */
   async _parseZip64Eocdr() {
     assert(this.footerOffset, 'Missing footer offset state');
     // Parse ZIP64 End of Central Directory Locator
@@ -196,7 +196,7 @@ export default class Zip {
     // Bytes 0-3: ZIP64 End of Central Directory Locator signature = 0x07064b50
     assert(
       zip64EocdlBuffer.readUInt32LE(0) === 0x07064b50,
-      'Invalid ZIP64 End of Central Directory Locator signature',
+      'Invalid ZIP64 End of Central Directory Locator signature'
     );
     // Bytes 4-7 - Number of the disk with the start of the ZIP64 End of Central Directory Record
     // Bytes 8-15: Position of ZIP64 End of Central Directory Record
@@ -206,19 +206,19 @@ export default class Zip {
     // Parse ZIP64 End of Central Directory Record
     assert(
       zip64EocdrOffset + 56 <= zip64EocdlOffset,
-      'Cannot locate ZIP64 End of Central Directory Record',
+      'Cannot locate ZIP64 End of Central Directory Record'
     );
     const zip64EocdrBuffer = await this.reader.read(zip64EocdrOffset, 56);
     // Bytes 0-3: ZIP64 End of Central Directory Record signature = 0x06064b50
     assert(
       zip64EocdrBuffer.readUInt32LE(0) === 0x06064b50,
-      'Invalid ZIP64 End of Central Directory Record signature',
+      'Invalid ZIP64 End of Central Directory Record signature'
     );
     // Bytes 4-11: Size of ZIP64 End of Central Directory Record (not inc first 12 bytes)
     const zip64EocdrSize = readUInt64LE(zip64EocdrBuffer, 4);
     assert(
       zip64EocdrOffset + zip64EocdrSize + 12 <= zip64EocdlOffset,
-      'Invalid ZIP64 End of Central Directory Record',
+      'Invalid ZIP64 End of Central Directory Record'
     );
     // Bytes 12-13: Version made by
     // Bytes 14-15: Version needed to extract
@@ -249,10 +249,10 @@ export default class Zip {
   }
 
   /**
-	 * Get next entry.
-	 * @async
-	 * @returns - `Entry` object for next entry, or `null` if none remaining
-	 */
+   * Get next entry.
+   * @async
+   * @returns - `Entry` object for next entry, or `null` if none remaining
+   */
   async readEntry() {
     assert(!this._isReading, 'Cannot call `readEntry()` before previous call\'s promise has settled');
     this._isReading = true;
@@ -264,11 +264,11 @@ export default class Zip {
   }
 
   /**
-	 * Get next entry.
-	 * Implementation for `readEntry()`. Should not be called directly.
-	 * @async
-	 * @returns - `Entry` object for next entry, or `null` if none remaining
-	 */
+   * Get next entry.
+   * Implementation for `readEntry()`. Should not be called directly.
+   * @async
+   * @returns - `Entry` object for next entry, or `null` if none remaining
+   */
   async _readEntry() {
     if (this.numEntriesRead === this.entryCount) return null;
 
@@ -280,7 +280,7 @@ export default class Zip {
     // Bytes 0-3: Central Directory File Header signature
     assert(
       entryBuffer.readUInt32LE(0) === 0x02014b50,
-      'Invalid Central Directory File Header signature',
+      'Invalid Central Directory File Header signature'
     );
 
     // Bytes 4-5: Version made by
@@ -315,7 +315,6 @@ export default class Zip {
     // Bytes 42-45: Relative offset of Local File Header
     let fileHeaderOffset = entryBuffer.readUInt32LE(42);
 
-
     assert((generalPurposeBitFlag & 0x40) === 0, 'Strong encryption is not supported');
 
     // Get filename
@@ -323,7 +322,7 @@ export default class Zip {
     const extraDataSize = filenameLength + extraFieldLength + commentLength;
     assert(
       extraDataOffset + extraDataSize <= this.footerOffset,
-      'Invalid Central Directory File Header',
+      'Invalid Central Directory File Header'
     );
     const extraBuffer = await this.reader.read(extraDataOffset, extraDataSize);
     const isUtf8 = (generalPurposeBitFlag & 0x800) !== 0;
@@ -355,7 +354,7 @@ export default class Zip {
 
     // Handle ZIP64
     const isZip64 = uncompressedSize === 0xFFFFFFFF || compressedSize === 0xFFFFFFFF
-			|| fileHeaderOffset === 0xFFFFFFFF;
+      || fileHeaderOffset === 0xFFFFFFFF;
     if (isZip64) {
       assert(zip64EiefBuffer, 'Expected ZIP64 Extended Information Extra Field');
 
@@ -368,7 +367,7 @@ export default class Zip {
       if (uncompressedSize === 0xFFFFFFFF) {
         assert(
           index + 8 <= zip64EiefBuffer.length,
-          'ZIP64 Extended Information Extra Field does not include uncompressed size',
+          'ZIP64 Extended Information Extra Field does not include uncompressed size'
         );
         uncompressedSize = readUInt64LE(zip64EiefBuffer, index);
         index += 8;
@@ -377,7 +376,7 @@ export default class Zip {
       if (compressedSize === 0xFFFFFFFF) {
         assert(
           index + 8 <= zip64EiefBuffer.length,
-          'ZIP64 Extended Information Extra Field does not include compressed size',
+          'ZIP64 Extended Information Extra Field does not include compressed size'
         );
         compressedSize = readUInt64LE(zip64EiefBuffer, index);
         index += 8;
@@ -386,9 +385,11 @@ export default class Zip {
       if (fileHeaderOffset === 0xFFFFFFFF) {
         assert(
           index + 8 <= zip64EiefBuffer.length,
-          'ZIP64 Extended Information Extra Field does not include relative header offset',
+          'ZIP64 Extended Information Extra Field does not include relative header offset'
         );
         fileHeaderOffset = readUInt64LE(zip64EiefBuffer, index);
+
+        // eslint-disable-next-line no-useless-assignment
         index += 8;
       }
       // 4 bytes: Disk Start Number
@@ -428,7 +429,7 @@ export default class Zip {
       assert(
         compressedSize === expectedCompressedSize,
         'Compressed/uncompressed size mismatch for stored file: '
-				+ `${compressedSize} !== ${expectedCompressedSize}`,
+        + `${compressedSize} !== ${expectedCompressedSize}`
       );
     }
 
@@ -466,18 +467,18 @@ export default class Zip {
       generalPurposeBitFlag,
       internalFileAttributes,
       externalFileAttributes,
-      zip: this,
+      zip: this
     });
   }
 
   /**
-	 * Read multiple entries.
-	 * If `numEntries` is provided, will read at maximum that number of entries.
-	 * Otherwise, reads all entries.
-	 * @async
-	 * @param numEntries - Number of entries to read
-	 * @returns - Array of entries
-	 */
+   * Read multiple entries.
+   * If `numEntries` is provided, will read at maximum that number of entries.
+   * Otherwise, reads all entries.
+   * @async
+   * @param numEntries - Number of entries to read
+   * @returns - Array of entries
+   */
   async readEntries(numEntries: number): Promise<Entry[]> {
     if (numEntries != null) {
       assert(isPositiveIntegerOrZero(numEntries), '`numEntries` must be a positive integer if provided');
@@ -495,26 +496,26 @@ export default class Zip {
   }
 
   /**
-	 * Get async iterator for entries.
-	 * Usage: `for await (const entry of zip) { ... }`
-	 * @returns - Async iterator
-	 */
+   * Get async iterator for entries.
+   * Usage: `for await (const entry of zip) { ... }`
+   * @returns - Async iterator
+   */
   [Symbol.asyncIterator](): AsyncIterator<Entry> {
     return {
       next: async () => {
         const entry = await this.readEntry();
-        return { value: entry, done: entry === null } as {value: Entry, done: false} | {value: null, done: true};
-      },
+        return { value: entry, done: entry === null } as { value: Entry; done: false } | { value: null; done: true };
+      }
     };
   }
 
   /**
-	 * Get readable stream for file data.
-	 * @async
-	 * @param entry - `Entry` object
-	 * @param options - Options
-	 * @returns Readable stream
-	 */
+   * Get readable stream for file data.
+   * @async
+   * @param entry - `Entry` object
+   * @param options - Options
+   * @returns Readable stream
+   */
   async openReadStream(entry: Entry, options: ReadStreamOptions): Promise<ReadableStream> {
     assert(entry instanceof Entry, '`entry` must be an instance of `Entry`');
     assert(entry.zip === this, '`entry` must be an `Entry` from this ZIP file');
@@ -522,15 +523,15 @@ export default class Zip {
   }
 
   /**
-	 * Decode a buffer to string if `decodeStrings` option set.
-	 * Otherwise, slice/copy buffer.
-	 * @param buffer - Buffer
-	 * @param start - Start offset
-	 * @param end - End offset
-	 * @param isUtf8 - `true` if UTF8
-	 * @param copy - `true` to copy buffer rather than slice
-	 * @returns - Decoded data
-	 */
+   * Decode a buffer to string if `decodeStrings` option set.
+   * Otherwise, slice/copy buffer.
+   * @param buffer - Buffer
+   * @param start - Start offset
+   * @param end - End offset
+   * @param isUtf8 - `true` if UTF8
+   * @param copy - `true` to copy buffer rather than slice
+   * @returns - Decoded data
+   */
   _decodeBuffer(buffer: Buffer, start: number, end: number, isUtf8: boolean, copy: boolean): string | Buffer {
     if (!this.decodeStrings) {
       if (start === end) return Buffer.allocUnsafe(0);

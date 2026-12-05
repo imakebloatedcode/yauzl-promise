@@ -1,7 +1,7 @@
 /* --------------------
  * yauzl-promise module
  * Tests
- * ------------------*/
+ * ------------------ */
 
 /* eslint jest/no-standalone-expect: ["error", {"additionalTestBlockFunctions": ["testEachFile"]}] */
 /* eslint-disable jest/no-conditional-expect */
@@ -33,7 +33,7 @@ testEachFile('Successfully unzips', SUCCESS_DIR, describe, (zipFilename, zipPath
 
   it.each([
     ['options.decodeStrings = true', true],
-    ['options.decodeStrings = false', false],
+    ['options.decodeStrings = false', false]
   ])('%s', async (testName, decodeStrings) => {
     const zip = await open(zipPath, { ...options.zip, decodeStrings });
 
@@ -93,7 +93,7 @@ testEachFile('Errors unzipping', FAILURE_DIR, it, async (zipFilename, zipPath, o
     }
   })();
   await expect(promise).toReject();
-  const err = await promise.catch((err) => err);  
+  const err = await promise.catch(err => err);
   // Can't test is instance of Error as native errors are from different `Error`
   // constructor due to Jest running test in different realm
   expect(err).toBeObject();
@@ -102,7 +102,7 @@ testEachFile('Errors unzipping', FAILURE_DIR, it, async (zipFilename, zipPath, o
 
 function testEachFile(name, dirPath, describeOrIt, testFn) {
   const filenames = readdirSync(dirPath)
-    .filter((filename) => /\.zip$/.test(filename))
+    .filter(filename => /\.zip$/.test(filename))
     .sort();
 
   describe(name, () => { // eslint-disable-line jest/valid-title

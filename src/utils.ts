@@ -1,7 +1,7 @@
 /* --------------------
  * yauzl-promise module
  * Utility functions
- * ------------------*/
+ * ------------------ */
 
 // Modules
 import { Writable as WritableStream, type Readable as ReadableStream } from 'stream';
@@ -23,7 +23,7 @@ export function decodeBuffer(buffer: Buffer, start: number, end: number, isUtf8:
 
   let str = '';
   for (let i = start; i < end; i++) {
-    str += CP437_CHARS[buffer[i]];  
+    str += CP437_CHARS[buffer[i]];
   }
   return str;
 }
@@ -37,17 +37,16 @@ const CP437_CHARS = '\u0000☺☻♥♦♣♠•◘○◙♂♀♪♫☼►◄�
  * @throws - If invalid
  */
 export function validateFilename(filename: string): undefined {
-  assert(filename.indexOf('\\') === -1, `Invalid characters in filename: ${filename}`);
+  assert(!filename.includes('\\'), `Invalid characters in filename: ${filename}`);
   assert(
-     
-    !ABSOLUTE_FILENAME_REGEX1.test(filename) && !ABSOLUTE_FILENAME_REGEX2.test(filename),
-    `Absolute path: ${filename}`,
+
+    !ABSOLUTE_FILENAME_REGEX1.test(filename) && !filename.startsWith('/'),
+    `Absolute path: ${filename}`
   );
-  assert(filename.split('/').indexOf('..') === -1, `Relative path: ${filename}`);
+  assert(!filename.split('/').includes('..'), `Relative path: ${filename}`);
 }
 
 const ABSOLUTE_FILENAME_REGEX1 = /^[a-zA-Z]:/;
-const ABSOLUTE_FILENAME_REGEX2 = /^\//;
 
 /**
  * Convert date + time timestamps to `Date` object.
@@ -57,7 +56,6 @@ const ABSOLUTE_FILENAME_REGEX2 = /^\//;
  * @returns - Date
  */
 export function dosDateTimeToDate(date: number, time: number): Date {
-   
   const day = date & 0x1f; // 1-31
   const month = ((date >> 5) & 0xf) - 1; // 1-12, 0-11
   const year = ((date >> 9) & 0x7f) + 1980; // 0-128, 1980-2108
@@ -66,7 +64,6 @@ export function dosDateTimeToDate(date: number, time: number): Date {
   const second = (time & 0x1f) * 2; // 0-29, 0-58 (even numbers)
   const minute = (time >> 5) & 0x3f; // 0-59
   const hour = (time >> 11) & 0x1f; // 0-23
-   
 
   return new Date(Date.UTC(year, month, day, hour, minute, second, millisecond));
 }
@@ -97,7 +94,7 @@ export async function streamToBuffer(stream: ReadableStream): Promise<Buffer> {
       assert(chunk instanceof Buffer, 'Got wrong chunk type in stream');
       chunks.push(chunk);
       cb();
-    },
+    }
   });
   await pipeline(stream, collectStream);
   return Buffer.concat(chunks);

@@ -1,7 +1,7 @@
 {
-  "name": "yauzl-promise",
-  "version": "3.0.0",
-  "description": "Unzip library for NodeJS",
+  "name": "modern-yauzl",
+  "version": "1.0.0",
+  "description": "Modern unzip library for NodeJS",
   "main": "index.js",
   "types": "dist/index.d.ts",
   "type": "module",
@@ -10,34 +10,41 @@
     "index.js"
   ],
   "author": {
-    "name": "Overlook Motel"
+    "name": "Overlook Motel, Coolchickenguy, Imakebloatedcode"
   },
+  "maintainers": [
+    {
+      "name": "imakebloatedcode",
+      "url": "https://github.com/imakebloatedcode"
+    }
+  ],
   "repository": {
     "type": "git",
-    "url": "https://github.com/overlookmotel/yauzl-promise.git"
+    "url": "https://github.com/imakebloatedcode/yauzl-promise.git"
   },
   "bugs": {
-    "url": "https://github.com/overlookmotel/yauzl-promise/issues"
+    "url": "https://github.com/imakebloatedcode/yauzl-promise/issues"
   },
   "dependencies": {
-    "@node-rs/crc32": "^1.7.0",
-    "is-it-type": "^5.1.2",
+    "@node-rs/crc32": "^1.10.8",
+    "is-it-type": "^5.1.3",
     "simple-invariant": "^2.0.1"
   },
   "devDependencies": {
-    "@eslint/js": "^9.39.4",
-    "@types/node": "^25.6.0",
-    "bl": "^6.0.1",
-    "eslint": "^9.39.4",
-    "eslint-import-resolver-typescript": "^4.4.4",
-    "eslint-plugin-import-x": "^4.16.2",
-    "eslint-plugin-jest": "^29.15.2",
-    "eslint-plugin-n": "^17.24.0",
-    "jest": "^30.3.0",
+    "@eslint/js": "^10.0.1",
+    "@stylistic/eslint-plugin": "^6.0.1",
+    "@types/node": "^26.6.11",
+    "bl": "^7.0.19",
+    "eslint": "^10.16.0",
+    "eslint-import-resolver-typescript": "^4.4.6",
+    "eslint-plugin-import-x": "^4.19.0",
+    "eslint-plugin-jest": "^29.17.2",
+    "eslint-plugin-n": "^18.6.0",
+    "jest": "^30.5.2",
     "jest-extended": "^7.0.0",
     "npm-run-all": "^4.1.5",
     "typescript": "^6.0.3",
-    "typescript-eslint": "^8.59.1"
+    "typescript-eslint": "^8.74.0"
   },
   "keywords": [
     "yauzl",
@@ -58,5 +65,8 @@
     "node": ">=16"
   },
   "readmeFilename": "README.md",
-  "license": "MIT"
+  "license": "MIT",
+  "allowScripts": {
+    "@parcel/watcher@2.6.0": true
+  }
 }

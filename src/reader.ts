@@ -1,11 +1,14 @@
 /* --------------------
  * yauzl-promise module
  * Reader classes
- * ------------------*/
+ * ------------------ */
 
 // Modules
 import {
-  open as __open, close as __close, read as __read, createReadStream as __createReadStream,
+  open as __open,
+  close as __close,
+  read as __read,
+  createReadStream as __createReadStream
 } from 'fs';
 import { PassThrough as PassThroughStream, Readable as ReadableStream } from 'stream';
 import { promisify } from 'util';
@@ -41,12 +44,12 @@ export abstract class Reader {
   }
 
   /**
-	 * Open reader.
-	 * Calls `._open()` method defined by subclass.
-	 * If already open, does nothing.
-	 * @async
-	 * @returns
-	 */
+   * Open reader.
+   * Calls `._open()` method defined by subclass.
+   * If already open, does nothing.
+   * @async
+   * @returns
+   */
   async open() {
     if (this.isOpen) return;
     this.isOpen = true;
@@ -54,13 +57,13 @@ export abstract class Reader {
   }
 
   /**
-	 * Close reader.
-	 * Calls `._close()` method defined by subclass.
-	 * If already closed, does nothing.
-	 * @async
-	 * @returns
-	 * @throws - If Reader is currently being read from
-	 */
+   * Close reader.
+   * Calls `._close()` method defined by subclass.
+   * If already closed, does nothing.
+   * @async
+   * @returns
+   * @throws - If Reader is currently being read from
+   */
   async close() {
     if (!this.isOpen) return;
     assert(this.readCount === 0, 'Cannot close while reading in progress');
@@ -69,13 +72,13 @@ export abstract class Reader {
   }
 
   /**
-	 * Read bytes into Buffer.
-	 * @async
-	 * @param start - Starting position to read at
-	 * @param length - Number of bytes to read
-	 * @returns - Buffer
-	 * @throws - If Reader is not open
-	 */
+   * Read bytes into Buffer.
+   * @async
+   * @param start - Starting position to read at
+   * @param length - Number of bytes to read
+   * @returns - Buffer
+   * @throws - If Reader is not open
+   */
   async read(start: number, length: number): Promise<Buffer> {
     // Don't validate `start` + `length` because this is called so often
     assert(this.isOpen, 'Cannot call `read()` on a reader which is not open');
@@ -91,12 +94,12 @@ export abstract class Reader {
   }
 
   /**
-	 * Create readable stream to read from Reader.
-	 * @param start - Position to start reading at
-	 * @param length - Number of bytes to read
-	 * @returns - Readable stream
-	 * @throws - If arguments invalid or reader is not open
-	 */
+   * Create readable stream to read from Reader.
+   * @param start - Position to start reading at
+   * @param length - Number of bytes to read
+   * @returns - Readable stream
+   * @throws - If arguments invalid or reader is not open
+   */
   createReadStream(start: number, length: number): ReadableStream {
     // Validate input
     assert(isPositiveIntegerOrZero(start), '`start` must be a positive integer or zero');
@@ -145,29 +148,29 @@ export abstract class Reader {
   }
 
   /**
-	 * Open Reader.
-	 * Default implementation does nothing. Subclasses can optionally implement this.
-	 * @async
-	 * @returns
-	 */
+   * Open Reader.
+   * Default implementation does nothing. Subclasses can optionally implement this.
+   * @async
+   * @returns
+   */
   async _open() {}
 
   /**
-	 * Close Reader.
-	 * Default implementation does nothing. Subclasses can optionally implement this.
-	 * @async
-	 * @returns
-	 */
+   * Close Reader.
+   * Default implementation does nothing. Subclasses can optionally implement this.
+   * @async
+   * @returns
+   */
   async _close() {}
 
   /**
-	 * Read bytes from Reader into a Buffer.
-	 * Subclasses can override this.
-	 * @async
-	 * @param start - Starting position to read at
-	 * @param length - Number of bytes to read
-	 * @returns - Buffer
-	 */
+   * Read bytes from Reader into a Buffer.
+   * Subclasses can override this.
+   * @async
+   * @param start - Starting position to read at
+   * @param length - Number of bytes to read
+   * @returns - Buffer
+   */
   async _read(start: number, length: number): Promise<Buffer<ArrayBufferLike>> {
     const stream = this._createReadStream(start, length);
     const buffer = await streamToBuffer(stream);
@@ -175,22 +178,22 @@ export abstract class Reader {
     return buffer;
   }
 
-	/**
-	 * Create readable stream to read from Reader.
-	 * Subclasses must implement this.
-	 * @param start - Position to start reading at
-	 * @param length - Number of bytes to read
-	 * @returns - Readable stream
-	 * @throws - If fail to create stream
-	 */
-	abstract _createReadStream(start: number, length: number): ReadableStream;
+  /**
+   * Create readable stream to read from Reader.
+   * Subclasses must implement this.
+   * @param start - Position to start reading at
+   * @param length - Number of bytes to read
+   * @returns - Readable stream
+   * @throws - If fail to create stream
+   */
+  abstract _createReadStream(start: number, length: number): ReadableStream;
 }
 
 // Shim of `fs` module to prevent file descriptor being closed if stream is destroyed
 const shimmedFs = {
   open() {
     throw new Error(
-      'Shimmed FS `open` method should not be called. If you get this error, please raise an issue.',
+      'Shimmed FS `open` method should not be called. If you get this error, please raise an issue.'
     );
   },
   read(...args: Parameters<typeof __read>) {
@@ -198,16 +201,16 @@ const shimmedFs = {
   },
   close(fd: unknown, cb: (...args: unknown[]) => void) {
     setImmediate(() => cb(null));
-  },
+  }
 };
 
 export class FilesystemReader extends Reader {
   fd: number | null = null;
 
   /**
-	 * Create a filesystem reader.
-	 * This class does not automatically assign the file descriptor.
-	 */
+   * Create a filesystem reader.
+   * This class does not automatically assign the file descriptor.
+   */
   constructor() {
     super();
   }
@@ -237,7 +240,10 @@ export class FilesystemReader extends Reader {
     // Shimming FS is only way I around this that I could find.
     // Typescript does not have the correct typings for the first parameter, and the FS parameter is not known
     return __createReadStream(null as unknown as string, {
-      start, end: start + length - 1, fd: this.fd, ...({ fs: shimmedFs }),
+      start,
+      end: start + length - 1,
+      fd: this.fd,
+      ...({ fs: shimmedFs })
     });
   }
 }
@@ -246,9 +252,9 @@ export class FdReader extends FilesystemReader {
   fd: number;
 
   /**
-	 * Create `FdReader`.
-	 * @param fd - File descriptor
-	 */
+   * Create `FdReader`.
+   * @param fd - File descriptor
+   */
   constructor(fd: number) {
     super();
     this.fd = fd;
@@ -265,9 +271,9 @@ export class FileReader extends FilesystemReader {
   fd: null | number;
 
   /**
-	 * Create `FileReader`.
-	 * @param path - File path
-	 */
+   * Create `FileReader`.
+   * @param path - File path
+   */
   constructor(path: string) {
     super();
     this.path = path;
@@ -279,7 +285,9 @@ export class FileReader extends FilesystemReader {
   }
 
   async _close() {
-    if(this.fd) {await closeAsync(this.fd)}
+    if (this.fd) {
+      await closeAsync(this.fd);
+    }
     this.fd = null;
   }
 }
@@ -288,9 +296,9 @@ export class BufferReader extends Reader {
   buffer: Buffer;
 
   /**
-	 * Create `BufferReader`.
-	 * @param buffer - Buffer
-	 */
+   * Create `BufferReader`.
+   * @param buffer - Buffer
+   */
   constructor(buffer: Buffer) {
     super();
     this.buffer = buffer;

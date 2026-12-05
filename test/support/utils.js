@@ -1,7 +1,7 @@
 /* --------------------
  * yauzl-promise
  * Tests utils
- * ------------------*/
+ * ------------------ */
 
 // Modules
 import { join as pathJoin, dirname as pathDirname } from 'path';

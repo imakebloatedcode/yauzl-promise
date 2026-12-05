@@ -1,19 +1,22 @@
 /* --------------------
  * yauzl-promise module
  * `Entry` class
- * ------------------*/
+ * ------------------ */
 
 // Modules
 import { createInflateRaw } from 'zlib';
 import {
-  TransformCallback, Transform as TransformStream, Readable as ReadableStream, pipeline,
+  TransformCallback,
+  Transform as TransformStream,
+  Readable as ReadableStream,
+  pipeline
 } from 'stream';
 import { crc32 as calculateCrc32 } from '@node-rs/crc32';
 import {
   isObject,
   isBoolean,
   isPositiveInteger,
-  isPositiveIntegerOrZero,
+  isPositiveIntegerOrZero
 } from 'is-it-type';
 import assert from 'simple-invariant';
 
@@ -64,17 +67,17 @@ export default class Entry implements EntryOptions {
   zip: Zip;
 
   /**
-	 * Class representing ZIP file entry.
-	 * Class is exported in public interface, for purpose of `instanceof` checks, but constructor cannot
-	 * be called by user. This is enforced by use of private symbol `INTERNAL_SYMBOL`.
-	 * @class
-	 * @param testSymbol - Must be `INTERNAL_SYMBOL`
-	 * @param props - Entry properties (see `Zip` class's `_readEntry()` method)
-	 */
+   * Class representing ZIP file entry.
+   * Class is exported in public interface, for purpose of `instanceof` checks, but constructor cannot
+   * be called by user. This is enforced by use of private symbol `INTERNAL_SYMBOL`.
+   * @class
+   * @param testSymbol - Must be `INTERNAL_SYMBOL`
+   * @param props - Entry properties (see `Zip` class's `_readEntry()` method)
+   */
   constructor(testSymbol: typeof INTERNAL_SYMBOL, props: EntryOptions) {
     assert(
       testSymbol === INTERNAL_SYMBOL,
-      'Entry class cannot be instantiated directly',
+      'Entry class cannot be instantiated directly'
     );
     this.filename = props.filename;
     this.compressedSize = props.compressedSize;
@@ -97,52 +100,60 @@ export default class Entry implements EntryOptions {
   }
 
   /**
-	 * Get last modified date as JS `Date` object.
-	 * @returns - Date
-	 */
+   * Get last modified date as JS `Date` object.
+   * @returns - Date
+   */
   getLastMod() {
     return dosDateTimeToDate(this.lastModDate, this.lastModTime);
   }
 
   /**
-	 * Get if entry is encrypted.
-	 * @returns - `true` if is encrypted
-	 */
+   * Get if entry is encrypted.
+   * @returns - `true` if is encrypted
+   */
   isEncrypted() {
-    return (this.generalPurposeBitFlag & 0x1) !== 0;  
+    return (this.generalPurposeBitFlag & 0x1) !== 0;
   }
 
   /**
-	 * Get if file data is compressed.
-	 * Differs slightly from Yauzl's implementation, which only returns `true` if compression method
-	 * is deflate. This returns `true` if it's compressed with *any* compression method.
-	 * @returns - `true` if file data is compressed
-	 */
+   * Get if file data is compressed.
+   * Differs slightly from Yauzl's implementation, which only returns `true` if compression method
+   * is deflate. This returns `true` if it's compressed with *any* compression method.
+   * @returns - `true` if file data is compressed
+   */
   isCompressed() {
     return this.compressionMethod !== 0;
   }
 
   /**
-	 * Get readable stream for file data.
-	 * @async
-	 * @param options - Options
-	 * @returns - Readable stream
-	 */
+   * Get readable stream for file data.
+   * @async
+   * @param options - Options
+   * @returns - Readable stream
+   */
   async openReadStream(options: ReadStreamOptions): Promise<ReadableStream> {
     // Validate options
-    let decompress; let decrypt; let validateCrc32; let start; let
+    let decompress;
+    let decrypt;
+    let validateCrc32;
+    let start;
+    let
       end;
     if (options != null) {
       assert(isObject(options), '`options` must be an object if provided');
       const unknownKey = Object.keys(options).find(
-        (key) => !['decompress', 'decrypt', 'validateCrc32', 'start', 'end'].includes(
-          key,
-        ),
+        key => !['decompress', 'decrypt', 'validateCrc32', 'start', 'end'].includes(
+          key
+        )
       );
       assert(unknownKey === undefined, `Unknown option '${unknownKey}'`);
 
       ({
-        decompress, decrypt, validateCrc32, start, end,
+        decompress,
+        decrypt,
+        validateCrc32,
+        start,
+        end
       } = options);
     }
 
@@ -151,7 +162,7 @@ export default class Entry implements EntryOptions {
     } else {
       assert(
         isBoolean(decrypt),
-        '`options.decrypt` must be a boolean if provided',
+        '`options.decrypt` must be a boolean if provided'
       );
       if (!this.isEncrypted()) decrypt = false;
     }
@@ -162,17 +173,17 @@ export default class Entry implements EntryOptions {
     } else {
       assert(
         isBoolean(decompress),
-        '`options.decompress` must be a boolean if provided',
+        '`options.decompress` must be a boolean if provided'
       );
       if (!this.isCompressed()) decompress = false;
     }
     assert(
       !decompress || this.compressionMethod === 8,
-      `Unsupported compression method ${this.compressionMethod}`,
+      `Unsupported compression method ${this.compressionMethod}`
     );
     assert(
       !decompress || !this.isEncrypted(),
-      'Cannot decompress encrypted data',
+      'Cannot decompress encrypted data'
     );
 
     if (validateCrc32 == null) {
@@ -180,17 +191,17 @@ export default class Entry implements EntryOptions {
     } else if (validateCrc32 === true) {
       assert(
         !decompress || !this.isCompressed(),
-        'Cannot validate CRC32 for uncompressed data',
+        'Cannot validate CRC32 for uncompressed data'
       );
     } else {
       assert(
         validateCrc32 === false,
-        '`options.validateCrc32` must be a boolean if provided',
+        '`options.validateCrc32` must be a boolean if provided'
       );
     }
     assert(
       !validateCrc32 || !this.isEncrypted(),
-      'Cannot validate CRC32 of encrypted data',
+      'Cannot validate CRC32 of encrypted data'
     );
 
     if (start == null) {
@@ -198,7 +209,7 @@ export default class Entry implements EntryOptions {
     } else if (start !== 0) {
       assert(
         isPositiveInteger(start),
-        '`options.start` must be a positive integer if provided',
+        '`options.start` must be a positive integer if provided'
       );
       assert(!decompress, 'Cannot stream a section of file if decompressing');
       assert(!validateCrc32, 'Cannot validate CRC32 for a section of file');
@@ -210,7 +221,7 @@ export default class Entry implements EntryOptions {
     } else {
       assert(
         isPositiveIntegerOrZero(end),
-        '`options.end` must be a positive integer if provided',
+        '`options.end` must be a positive integer if provided'
       );
       assert(!decompress, 'Cannot stream a section of file if decompressing');
       assert(!validateCrc32, 'Cannot validate CRC32 for a section of file');
@@ -224,7 +235,7 @@ export default class Entry implements EntryOptions {
     // Bytes 0-3: Local File Header signature = 0x04034b50
     assert(
       buffer.readUInt32LE(0) === 0x04034b50,
-      'Invalid Local File Header signature',
+      'Invalid Local File Header signature'
     );
     // All this should be redundant
     // Bytes 4-5: Version needed to extract (minimum)
@@ -240,7 +251,7 @@ export default class Entry implements EntryOptions {
     // Bytes 28-29: Extra Fields length
     const extraFieldsLength = buffer.readUInt16LE(28);
     // Bytes 30-... - Filename + Extra Fields
-    const fileDataOffset =			this.fileHeaderOffset + 30 + filenameLength + extraFieldsLength;
+    const fileDataOffset = this.fileHeaderOffset + 30 + filenameLength + extraFieldsLength;
     this.fileDataOffset = fileDataOffset;
 
     if (this.compressedSize !== 0) {
@@ -248,14 +259,14 @@ export default class Entry implements EntryOptions {
       assert(
         fileDataOffset + this.compressedSize <= this.zip.footerOffset,
         'File data overflows file bounds: '
-					+ `${fileDataOffset} + ${this.compressedSize} > ${this.zip.footerOffset}`,
+        + `${fileDataOffset} + ${this.compressedSize} > ${this.zip.footerOffset}`
       );
     }
 
     // Get stream
     let stream = this.zip.reader.createReadStream(
       fileDataOffset + start,
-      end - start,
+      end - start
     );
 
     // Pipe stream through decompress, CRC32 validation, and/or byte count transform streams
@@ -266,7 +277,6 @@ export default class Entry implements EntryOptions {
       if (this.zip.validateEntrySizes) streams.push(new ValidateByteCountStream(this.uncompressedSize));
     }
 
-     
     if (validateCrc32) streams.push(new ValidateCrc32Stream(this.crc32));
 
     if (streams.length > 1) {
@@ -300,8 +310,8 @@ class ValidateByteCountStream extends TransformStream {
       cb(
         new Error(
           `Too many bytes in the stream. Expected ${this.expectedByteCount}, `
-						+ `got at least ${this.byteCount}.`,
-        ),
+          + `got at least ${this.byteCount}.`
+        )
       );
     } else {
       cb(null, chunk);
@@ -312,8 +322,8 @@ class ValidateByteCountStream extends TransformStream {
     if (this.byteCount < this.expectedByteCount) {
       cb(
         new Error(
-          `Not enough bytes in the stream. Expected ${this.expectedByteCount}, got only ${this.byteCount}.`,
-        ),
+          `Not enough bytes in the stream. Expected ${this.expectedByteCount}, got only ${this.byteCount}.`
+        )
       );
     } else {
       cb();
@@ -345,8 +355,8 @@ class ValidateCrc32Stream extends TransformStream {
     if (this.crc32 !== this.expectedCrc32) {
       cb(
         new Error(
-          `CRC32 validation failed. Expected ${this.expectedCrc32}, received ${this.crc32}.`,
-        ),
+          `CRC32 validation failed. Expected ${this.expectedCrc32}, received ${this.crc32}.`
+        )
       );
     } else {
       cb();

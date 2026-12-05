@@ -1,7 +1,7 @@
 /* --------------------
  * yauzl-promise module
  * Tests
- * ------------------*/
+ * ------------------ */
 
 // Init
 import './support/index.js';
@@ -58,21 +58,23 @@ const ZIP_BUFFER = hexToBuffer(
   + '03000004e8030000504b01021e031400090008008a54954ab413389514000000'
   + '100000001c0018000000000001000000b48117010000656e637279707465642d'
   + '616e642d636f6d707265737365642e74787455540500031343fa5875780b0001'
-  + '04e803000004e8030000504b0506000000000400040059010000910100000000',
+  + '04e803000004e8030000504b0506000000000400040059010000910100000000'
 );
 
 const EXPECTED_FILE_DATAS = [
   hexToBuffer('61616162616161626161616261616162'),
   hexToBuffer('4b4c4c4c4a44c200'),
   hexToBuffer('f72e7bb915142131c934f01b163fcadb2a8db7cdafd0a6f4dd1694c0'),
-  hexToBuffer('7c4d3ea0d9754b470d3eb32ada5741bfc848f419'),
+  hexToBuffer('7c4d3ea0d9754b470d3eb32ada5741bfc848f419')
 ];
 
 describe('Reads ranges correctly', () => {
-  let reader; let zip; let
+  let reader;
+  let zip;
+  let
     entries;
   beforeEach(async () => {
-    reader = new StingyRandomAccessReader(ZIP_BUFFER);  
+    reader = new StingyRandomAccessReader(ZIP_BUFFER);
     zip = await fromReader(reader, ZIP_BUFFER.length);
     entries = await zip.readEntries();
   });
@@ -85,7 +87,7 @@ describe('Reads ranges correctly', () => {
     ['uncompressed + unencrypted', false, false],
     ['compressed + unencrypted', true, false],
     ['uncompressed + encrypted', false, true],
-    ['compressed + encrypted', true, true],
+    ['compressed + encrypted', true, true]
   ])('%s', (testName, isCompressed, isEncrypted) => {
     const entryIndex = isCompressed * 1 + isEncrypted * 2;
 

@@ -1,20 +1,27 @@
 /* --------------------
  * yauzl-promise module
  * Entry point
- * ------------------*/
+ * ------------------ */
 
 // Modules
 import { fstat } from 'fs';
 import { promisify } from 'util';
 import {
-  isObject, isString, isBoolean, isInteger, isPositiveInteger,
+  isObject,
+  isString,
+  isBoolean,
+  isInteger,
+  isPositiveInteger
 } from 'is-it-type';
 import assert from 'simple-invariant';
 
 // Imports
 import Zip from './zip.js';
 import {
-  Reader, FileReader, FdReader, BufferReader,
+  Reader,
+  FileReader,
+  FdReader,
+  BufferReader
 } from './reader.js';
 import { INTERNAL_SYMBOL } from './shared.js';
 import { ZipOptions } from './types.js';
@@ -112,7 +119,7 @@ export function validateOptions(inputOptions: ZipOptions) {
     decodeStrings: true,
     validateEntrySizes: true,
     validateFilenames: true,
-    strictFilenames: false,
+    strictFilenames: false
   };
 
   if (inputOptions != null) {

@@ -1,7 +1,7 @@
 /* --------------------
  * yauzl-promise module
  * Shared objects
- * ------------------*/
+ * ------------------ */
 
 // Exports
 

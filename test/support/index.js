@@ -1,7 +1,7 @@
 /* --------------------
  * yauzl-promise
  * Tests set-up
- * ------------------*/
+ * ------------------ */
 
 /*
  * Throw any unhandled promise rejections

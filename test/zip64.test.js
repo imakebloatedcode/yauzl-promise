@@ -1,7 +1,7 @@
 /* --------------------
  * yauzl-promise module
  * Tests
- * ------------------*/
+ * ------------------ */
 
 // Init
 import './support/index.js';
@@ -38,7 +38,7 @@ it('handles large ZIP64 file', async () => {
   try {
     const entries = await zip.readEntries();
 
-    expect(entries.map((entry) => entry.filename)).toEqual(['a.txt', 'large.bin', 'b.txt']);
+    expect(entries.map(entry => entry.filename)).toEqual(['a.txt', 'large.bin', 'b.txt']);
 
     const textStream1 = await entries[0].openReadStream();
     const content1 = await streamToString(textStream1);
@@ -105,7 +105,7 @@ function makeRandomAccessReader() {
       } else {
         throw new Error(
           `_createReadStream(${start}, ${length}) misaligned to range `
-					+ `[${largeBinContentsOffset}, ${largeBinContentsEnd - largeBinContentsOffset}]`,
+          + `[${largeBinContentsOffset}, ${largeBinContentsEnd - largeBinContentsOffset}]`
         );
       }
       return result;
@@ -143,6 +143,6 @@ function newLargeBinContentsProducer() {
         }
         if (!this.push(buffer)) return;
       }
-    },
+    }
   });
 }
