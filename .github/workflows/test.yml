@@ -8,10 +8,10 @@ jobs:
     runs-on: ubuntu-latest
     steps:
     - uses: actions/checkout@v3
-    - name: Use Node.js 18
+    - name: Use Node.js 26
       uses: actions/setup-node@v3
       with:
-        node-version: 18
+        node-version: 26
         cache: 'npm'
     - run: npm ci
     - run: npm run lint
@@ -21,7 +21,7 @@ jobs:
 
     strategy:
       matrix:
-        node-version: [20, 19, 18, 16]
+        node-version: [26, 24, 22, 20]
 
     steps:
     - uses: actions/checkout@v3
@@ -38,10 +38,10 @@ jobs:
 
     steps:
     - uses: actions/checkout@v3
-    - name: Use Node.js 18
+    - name: Use Node.js 26
       uses: actions/setup-node@v3
       with:
-        node-version: 18
+        node-version: 26
         cache: 'npm'
     - run: npm ci
     - run: npm run test-main
@@ -51,10 +51,10 @@ jobs:
 
     steps:
     - uses: actions/checkout@v3
-    - name: Use Node.js 18
+    - name: Use Node.js 26
       uses: actions/setup-node@v3
       with:
-        node-version: 18
+        node-version: 26
         cache: 'npm'
     - run: npm ci
     - run: npm run test-main
@@ -63,10 +63,10 @@ jobs:
     runs-on: ubuntu-latest
     steps:
     - uses: actions/checkout@v3
-    - name: Use Node.js 18
+    - name: Use Node.js 26
       uses: actions/setup-node@v3
       with:
-        node-version: 18
+        node-version: 26
         cache: 'npm'
     - run: npm ci
     - run: npm run cover-main

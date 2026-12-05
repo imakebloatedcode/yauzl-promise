@@ -1,6 +1,6 @@
-[![NPM version](https://img.shields.io/npm/v/yauzl-promise.svg)](https://www.npmjs.com/package/yauzl-promise)
-[![Build Status](https://img.shields.io/github/actions/workflow/status/overlookmotel/yauzl-promise/test.yml?branch=master)](https://github.com/overlookmotel/yauzl-promise/actions)
-[![Coverage Status](https://img.shields.io/coveralls/overlookmotel/yauzl-promise/master.svg)](https://coveralls.io/r/overlookmotel/yauzl-promise)
+[![NPM version](https://img.shields.io/npm/v/modern-yauzl.svg)](https://www.npmjs.com/package/modern-yauzl)
+[![Build Status](https://img.shields.io/github/actions/workflow/status/imakebloatedcode/yauzl-promise/test.yml?branch=master)](https://github.com/imakebloatedcode/yauzl-promise/actions)
+[![Coverage Status](https://img.shields.io/coveralls/imakebloatedcode/yauzl-promise/master.svg)](https://coveralls.io/r/imakebloatedcode/yauzl-promise)
 
 # Unzip library for NodeJS
 
